@@ -1,0 +1,53 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@400;500;600&display=swap");
+
+:root {
+  /* Colors */
+  --color-background: #f9f4ef;
+  --color-surface: #fffaf6;
+  --color-primary: #452d3a;
+  --color-accent: #bd6b5b;
+
+  --color-blush: #f1dbd1;
+  --color-rose: #d8a8a0;
+  --color-lavender: #e1cfda;
+  --color-sage: #788872;
+  --color-forest: #29342a;
+
+  --color-text: #211b1d;
+  --color-text-muted: #756b68;
+
+  /* Typography */
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-handwritten: "Caveat", cursive;
+
+  /* UI */
+  --radius-card: 16px;
+  --radius-button: 999px;
+  --radius-product: 10px;
+
+  /* Supported breakpoints */
+  /* xs: 36rem - 576px */
+  /* sm: 48rem - 768px */
+  /* md: 64rem - 1024px */
+  /* lg: 80rem - 1280px */
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+button,
+input,
+select {
+  font-family: var(--font-body);
+}

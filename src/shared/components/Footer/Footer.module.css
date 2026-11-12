@@ -1,0 +1,196 @@
+.footer {
+  background: var(--color-forest);
+  color: var(--color-surface);
+}
+
+.content {
+  padding-block: 1.35rem 0.8rem;
+}
+
+.topRow {
+  display: grid;
+  grid-template-columns: auto minmax(12rem, 1fr) auto auto auto;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.brand {
+  color: var(--color-surface);
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand span {
+  color: var(--color-rose);
+  font-size: 0.58em;
+  font-style: italic;
+}
+
+.tagline {
+  max-width: 35rem;
+  margin: 0;
+  color: rgb(255 250 246 / 68%);
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+  white-space: nowrap;
+}
+
+.navigation a,
+.navigation span {
+  color: var(--color-surface);
+  font-size: 0.75rem;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.navigation a:hover,
+.navigation a:focus-visible {
+  color: var(--color-rose);
+}
+
+.navigation a:focus-visible {
+  outline: 2px solid var(--color-rose);
+  outline-offset: 4px;
+}
+
+.divider {
+  width: 1px;
+  height: 1.6rem;
+  background: rgb(255 250 246 / 28%);
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  color: var(--color-surface);
+}
+
+.socials svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: currentColor;
+}
+
+.socials svg:first-child {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.socials .socialDot,
+.socials .playIcon {
+  fill: currentColor;
+  stroke: none;
+}
+
+.bottomRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgb(255 250 246 / 18%);
+  color: rgb(255 250 246 / 58%);
+  font-size: 0.68rem;
+}
+
+.bottomRow p {
+  margin: 0;
+}
+
+.bottomRow span {
+  margin-left: 0.35rem;
+  color: var(--color-rose);
+  font-size: 1rem;
+  vertical-align: -0.08em;
+}
+
+@media (max-width: 70rem) {
+  .topRow {
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+  }
+
+  .brand {
+    font-size: 1.75rem;
+  }
+
+  .tagline {
+    grid-column: 2 / 3;
+    grid-row: 1;
+  }
+
+  .navigation {
+    grid-column: 1 / 3;
+    grid-row: 2;
+    gap: 1.25rem;
+  }
+
+  .divider {
+    display: none;
+  }
+
+  .socials {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 42rem) {
+  .topRow {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .brand {
+    font-size: 1.7rem;
+  }
+
+  .tagline,
+  .navigation,
+  .socials {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .tagline {
+    max-width: 26rem;
+  }
+
+  .navigation {
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .socials {
+    justify-self: start;
+    gap: 0.85rem;
+  }
+
+  .bottomRow {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation a {
+    transition: none;
+  }
+}
