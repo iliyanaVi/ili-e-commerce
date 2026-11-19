@@ -1,0 +1,15 @@
+.stack {
+  display: flex;
+  gap: var(--stack-gap);
+}
+
+.column {
+  flex-direction: column;
+  margin-bottom: var(--stack-gap);
+}
+
+/* Rows wrap on narrow screens instead of overflowing */
+.row {
+  flex-flow: row wrap;
+  align-items: center;
+}

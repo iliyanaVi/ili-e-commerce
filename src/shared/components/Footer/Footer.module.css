@@ -1,5 +1,5 @@
 .footer {
-  background: var(--color-forest);
+  background: var(--color-secondary);
   color: var(--color-surface);
 }
 
@@ -25,7 +25,7 @@
 }
 
 .brand span {
-  color: var(--color-rose);
+  color: var(--color-surface-secondary);
   font-size: 0.58em;
   font-style: italic;
 }
@@ -55,11 +55,11 @@
 
 .navigation a:hover,
 .navigation a:focus-visible {
-  color: var(--color-rose);
+  color: var(--color-surface-secondary);
 }
 
 .navigation a:focus-visible {
-  outline: 2px solid var(--color-rose);
+  outline: 2px solid var(--color-surface-secondary);
   outline-offset: 4px;
 }
 
@@ -112,7 +112,7 @@
 
 .bottomRow span {
   margin-left: 0.35rem;
-  color: var(--color-rose);
+  color: var(--color-surface-secondary);
   font-size: 1rem;
   vertical-align: -0.08em;
 }

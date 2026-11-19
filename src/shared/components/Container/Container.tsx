@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef } from "react";
 import styles from "./Container.module.css";
 
-type ContainerProps = ComponentPropsWithoutRef<"div">;
+type ContainerProps = Readonly<ComponentPropsWithoutRef<"div">>;
 
 export default function Container({
   children,

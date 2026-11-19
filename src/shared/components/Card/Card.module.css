@@ -1,0 +1,119 @@
+.card {
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+}
+
+.imageContainer {
+  position: relative;
+  aspect-ratio: 1.08;
+  overflow: hidden;
+  background: var(--color-surface-secondary);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.favoriteButton {
+  position: absolute;
+  top: 0.875rem;
+  right: 0.875rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.favoriteButton:hover:not(:disabled) {
+  color: var(--color-error);
+  transform: scale(1.05);
+}
+
+.favoriteButton svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.details {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem 0 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.price {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 0.1rem;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.star {
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
+}
+
+.ratingValue {
+  color: var(--color-text-primary);
+}
+
+.ratingCount {
+  color: var(--color-text-secondary);
+}
+
+.favoriteButton:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.favoriteButton:disabled {
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+.favoriteButton:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favoriteButton {
+    transition: none;
+  }
+}
