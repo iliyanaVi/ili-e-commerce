@@ -38,6 +38,7 @@
 
   /* Typography */
   --color-text-primary: #252527;
+  --color-text: var(--color-text-primary);
   --color-text-secondary: #77716f;
   --color-text-inverse: #ffffff;
 
