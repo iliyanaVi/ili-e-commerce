@@ -1,0 +1,91 @@
+# Shared components
+
+All components live in `src/shared/components/<Name>/` and use CSS Modules with
+the design tokens from `src/styles/tokens.css`.
+
+## Layout primitives
+
+### `Container`
+
+Centers content, max width `120rem`, with responsive side padding
+(1rem → 2rem → 3rem → 4rem at the `sm`/`md`/`lg` breakpoints).
+
+### `Grid`
+
+Responsive list grid. Columns auto-fill based on `minItemWidth` (no media
+queries needed) and collapse to one column on narrow screens. Renders a `<ul>`,
+so children must be `<li>`.
+
+```tsx
+<Grid minItemWidth="16rem" gap="1.5rem" aria-label="Products">
+  {products.map((p) => (
+    <li key={p.id}>
+      <Card product={p} onAddToCart={add} onToggleFavorite={toggle} />
+    </li>
+  ))}
+</Grid>
+```
+
+### `Stack`
+
+Flex layout with consistent spacing. `direction="column"` (default) or
+`"row"` (wraps when space runs out).
+
+```tsx
+<Stack gap="0.5rem" direction="row">
+  …
+</Stack>
+```
+
+## Components
+
+### `Button`
+
+| Prop                                    | Notes                                                 |
+| --------------------------------------- | ----------------------------------------------------- |
+| `isPrimary`                             | Filled (primary) vs. outlined (secondary)             |
+| `disabled`                              | Dimmed, `not-allowed` cursor                          |
+| `isLoading`                             | Disables the button and sets `aria-busy` (no spinner) |
+| `clickHandler`, `className`, `children` |                                                       |
+
+### `AddToCartButton`
+
+| Prop           | Notes                                                |
+| -------------- | ---------------------------------------------------- |
+| `onClick`      | Required                                             |
+| `productTitle` | Adds the accessible name "Add {title} to cart"       |
+| `isLoading`    | Shows a spinner and "Adding…", disabled, `aria-busy` |
+| `disabled`     | Greyed out using the disabled tokens                 |
+
+### `Card`
+
+Product card (`<article>`): image, favorite toggle, title, price, optional
+rating, and add-to-cart.
+
+| Prop                              | Notes                                     |
+| --------------------------------- | ----------------------------------------- |
+| `product`                         | `Product` from `features/products/types`  |
+| `ratingCount`                     | Optional; shown as `(318)`                |
+| `isFavorite`                      | Fills the heart; sets `aria-pressed`      |
+| `isAddingToCart`                  | Puts the cart button in its loading state |
+| `disabled`                        | Disables favorite and cart actions        |
+| `onAddToCart`, `onToggleFavorite` | Required; receive the product             |
+
+## States
+
+| State    | Behavior                                                                            |
+| -------- | ----------------------------------------------------------------------------------- |
+| Hover    | Color change (disabled buttons are excluded)                                        |
+| Active   | Darker background (primary/cart buttons) / slight scale (favorite)                  |
+| Focus    | `:focus-visible` 2px outline with offset                                            |
+| Disabled | `not-allowed` cursor; disabled tokens (cart, favorite) or 60% opacity (`Button`)    |
+| Loading  | Disabled + `aria-busy="true"`, `progress` cursor; spinner on `AddToCartButton` only |
+
+Animations are reduced under `prefers-reduced-motion`.
+
+## Accessibility
+
+- Native `<button>`, `<article>`, `<ul>/<li>` elements.
+- Icon-only controls have `aria-label`; decorative SVGs are `aria-hidden`.
+- The favorite toggle uses `aria-pressed`; rating uses `role="img"` with a
+  full text label.

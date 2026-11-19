@@ -1,20 +1,64 @@
 @import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@400;500;600&display=swap");
 
 :root {
-  /* Colors */
-  --color-background: #f9f4ef;
+  /* Colors
+  --color-background: #f6f4f2;
   --color-surface: #fffaf6;
-  --color-primary: #452d3a;
-  --color-accent: #bd6b5b;
+  --color-primary: #30212e;
+  --color-accent: #ba8f9b;
 
   --color-blush: #f1dbd1;
   --color-rose: #d8a8a0;
   --color-lavender: #e1cfda;
   --color-sage: #788872;
-  --color-forest: #29342a;
+  --color-forest: #243c34;
 
-  --color-text: #211b1d;
-  --color-text-muted: #756b68;
+  --color-text: #252527;
+  --color-text-muted: #756b68; */
+
+  /* Brand */
+  --color-primary: #30212e;
+  --color-secondary: #243c34;
+  --color-accent: #ba8f9b;
+
+  /* Primary button states */
+  --color-primary-hover: #56354f;
+  --color-primary-active: #21161f;
+
+  /* Accent button states */
+  --color-accent-button: #d0a4ac;
+  --color-accent-hover: #e2bec5;
+
+  /* Backgrounds */
+  --color-background: #f6f4f2;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #ede9e6;
+  --color-surface-hover: #e9e1e2;
+  --color-surface-selected: #e7d5d9;
+
+  /* Typography */
+  --color-text-primary: #252527;
+  --color-text: var(--color-text-primary);
+  --color-text-secondary: #77716f;
+  --color-text-inverse: #ffffff;
+
+  /* Borders */
+  --color-border: #d9d2d3;
+  --color-focus: #243c34;
+
+  /* Disabled */
+  --color-disabled-bg: #ddd8da;
+  --color-disabled-text: #726c70;
+
+  /* Semantic */
+  --color-success: #243c34;
+  --color-error: #b54747;
+  --color-warning: #b8863b;
+  --color-info: #4f7085;
+  --color-rating: #946b54;
+
+  /* Overlay */
+  --color-overlay: rgba(21, 16, 24, 0.53);
 
   /* Typography */
   --font-display: "Instrument Serif", Georgia, serif;
@@ -35,7 +79,7 @@
 
 body {
   background: var(--color-background);
-  color: var(--color-text);
+  color: var(--color-text-primary);
   font-family: var(--font-body);
 }
 
