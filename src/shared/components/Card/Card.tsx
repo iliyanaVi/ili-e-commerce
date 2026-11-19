@@ -77,7 +77,7 @@ export default function Card({
                     className={styles.star}
                     key={index}
                     style={{
-                      background: `linear-gradient(90deg, var(--color-rating) ${fill * 100}%, var(--color-border) ${fill * 100}%)`,
+                      backgroundImage: `linear-gradient(90deg, var(--color-rating) ${fill * 100}%, var(--color-border) ${fill * 100}%)`,
                     }}
                   >
                     ★
