@@ -24,7 +24,9 @@ export default function FeaturedCategories() {
       <Container>
         <Eyebrow>Shop by category</Eyebrow>
         <div className={styles.headingWrapper}>
-          <h2 className={styles.heading}>Explore the store</h2>
+          <h2 id="categories-heading" className={styles.heading}>
+            Explore the store
+          </h2>
           <Link to="/categories" className={styles.link}>
             Browse all categories <span aria-hidden="true">→</span>
           </Link>
