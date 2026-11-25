@@ -1,0 +1,128 @@
+.hero {
+  background: #2f1e29;
+  color: var(--color-text-inverse);
+  overflow: hidden;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.5rem;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  align-items: flex-start;
+}
+
+.heading {
+  max-width: 11ch;
+  margin: 0;
+  font-size: clamp(3.5rem, 6vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.heading em {
+  display: block;
+  color: var(--color-accent-button);
+  font-weight: inherit;
+}
+
+.description {
+  max-width: 40rem;
+  margin: 2rem 0 0;
+  color: var(--color-border);
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.actions {
+  margin-top: 2.5rem;
+}
+
+.primaryLink,
+.secondaryLink {
+  display: inline-flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  box-sizing: border-box;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid;
+  border-radius: 2px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.primaryLink {
+  border-color: var(--color-accent-button);
+  background: var(--color-accent-button);
+  color: var(--color-primary);
+}
+
+.primaryLink:hover {
+  border-color: var(--color-accent-hover);
+  background: var(--color-accent-hover);
+}
+
+.primaryLink span {
+  font-size: 1.3rem;
+}
+
+.secondaryLink {
+  border-color: var(--color-border);
+  color: var(--color-text-inverse);
+}
+
+.secondaryLink:hover {
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.primaryLink:focus-visible,
+.secondaryLink:focus-visible {
+  outline: 2px solid var(--color-text-inverse);
+  outline-offset: 4px;
+}
+
+.collage {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.738), transparent);
+}
+
+@media (max-width: 48rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-block: 3rem 1.5rem;
+  }
+
+  .heading {
+    font-size: clamp(3.5rem, 11vw, 5rem);
+  }
+
+  .description {
+    margin-top: 1.5rem;
+  }
+
+  .actions {
+    margin-top: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryLink,
+  .secondaryLink {
+    transition: none;
+  }
+}

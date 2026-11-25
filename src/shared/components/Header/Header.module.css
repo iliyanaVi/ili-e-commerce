@@ -115,6 +115,19 @@
   outline-offset: 3px;
 }
 
+.topBar {
+  background: var(--color-secondary);
+  color: var(--color-surface);
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.topBar p {
+  margin: 0;
+  padding: 0.5rem 0;
+}
+
 @media (min-width: 80rem) {
   .headerContent {
     gap: 3rem;

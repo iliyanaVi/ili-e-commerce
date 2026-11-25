@@ -1,0 +1,29 @@
+.section {
+  padding-block: 2rem;
+}
+
+.headingWrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.link {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid currentColor;
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.message {
+  color: var(--color-text-secondary);
+}

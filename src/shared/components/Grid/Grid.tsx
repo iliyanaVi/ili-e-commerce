@@ -5,11 +5,13 @@ import styles from "./Grid.module.css";
 type Props = ComponentPropsWithoutRef<"ul"> & {
   minItemWidth?: string;
   gap?: string;
+  autoFit?: boolean;
 };
 
 export default function Grid({
   minItemWidth = "16rem",
   gap = "1.5rem",
+  autoFit = false,
   className,
   style,
   children,
@@ -22,6 +24,7 @@ export default function Grid({
         {
           "--grid-min-item": minItemWidth,
           "--grid-gap": gap,
+          "--grid-fill": autoFit ? "auto-fit" : "auto-fill",
           ...style,
         } as CSSProperties
       }

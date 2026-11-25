@@ -87,22 +87,23 @@ test.each([
 test.each([
   [
     "products",
-    (signal) => getProducts(undefined, { signal }),
+    (signal: AbortSignal | undefined) => getProducts(undefined, { signal }),
     "https://dummyjson.com/products?limit=0&skip=0",
   ],
   [
     "category products",
-    (signal) => getProducts("skin care", { limit: 6, skip: 2, signal }),
+    (signal: AbortSignal | undefined) =>
+      getProducts("skin care", { limit: 6, skip: 2, signal }),
     "https://dummyjson.com/products/category/skin%20care?limit=6&skip=2",
   ],
   [
     "featured products",
-    (signal) => getFeaturedProducts(signal),
-    "https://dummyjson.com/products/search?q=feat&limit=6",
+    (signal: AbortSignal | undefined) => getFeaturedProducts(signal),
+    "https://dummyjson.com/products/search?q=feat&limit=4",
   ],
   [
     "categories",
-    (signal) => getProductCategories(signal),
+    (signal: AbortSignal | undefined) => getProductCategories(signal),
     "https://dummyjson.com/products/categories",
   ],
 ])(

@@ -1,0 +1,26 @@
+.section {
+  padding-block: 2rem;
+}
+
+.heading {
+  margin-top: 0;
+  font-size: 3rem;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.link {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid currentColor;
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.headingWrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 2rem;
+}
