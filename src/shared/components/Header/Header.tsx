@@ -5,6 +5,12 @@ import styles from "@/shared/components/Header/Header.module.css";
 export default function Header() {
   return (
     <header className={styles.header}>
+      <div className={styles.topBar}>
+        <p>
+          Free shipping on orders over $50 &nbsp;| &nbsp; Easy returns &nbsp;|
+          &nbsp; Exceptional everyday finds
+        </p>
+      </div>
       <Container className={styles.headerContent}>
         <NavLink
           className={styles.brand}

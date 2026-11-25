@@ -1,21 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@400;500;600&display=swap");
 
 :root {
-  /* Colors
-  --color-background: #f6f4f2;
-  --color-surface: #fffaf6;
-  --color-primary: #30212e;
-  --color-accent: #ba8f9b;
-
-  --color-blush: #f1dbd1;
-  --color-rose: #d8a8a0;
-  --color-lavender: #e1cfda;
-  --color-sage: #788872;
-  --color-forest: #243c34;
-
-  --color-text: #252527;
-  --color-text-muted: #756b68; */
-
   /* Brand */
   --color-primary: #30212e;
   --color-secondary: #243c34;

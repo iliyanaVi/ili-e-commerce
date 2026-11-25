@@ -33,7 +33,7 @@ export const getFeaturedProducts = async (
   signal?: AbortSignal,
 ): Promise<ProductsResponse> => {
   const response = await fetch(
-    "https://dummyjson.com/products/search?q=feat&limit=6",
+    "https://dummyjson.com/products/search?q=feat&limit=4",
     { signal },
   );
   if (!response.ok) {
