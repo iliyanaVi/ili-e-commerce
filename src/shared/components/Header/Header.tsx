@@ -1,3 +1,4 @@
+import CategoriesDropdown from "@/shared/components/CategoriesDropdown/CategoriesDropdown";
 import Container from "@/shared/components/Container/Container";
 import { NavLink } from "react-router";
 import styles from "@/shared/components/Header/Header.module.css";
@@ -28,6 +29,7 @@ export default function Header() {
             <NavLink className={styles.navLink} to="/shop">
               Shop
             </NavLink>
+            <CategoriesDropdown />
           </nav>
 
           <nav className={styles.userNav} aria-label="Account and shopping">

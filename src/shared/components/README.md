@@ -69,6 +69,7 @@ rating, and add-to-cart.
 | `isFavorite`                      | Fills the heart; sets `aria-pressed`      |
 | `isAddingToCart`                  | Puts the cart button in its loading state |
 | `disabled`                        | Disables favorite and cart actions        |
+| `variant`                         | `default`, `shop`, or `shop-list` layout  |
 | `onAddToCart`, `onToggleFavorite` | Required; receive the product             |
 
 ## States

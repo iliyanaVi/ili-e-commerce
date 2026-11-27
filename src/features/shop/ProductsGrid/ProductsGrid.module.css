@@ -1,0 +1,128 @@
+.layout {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 1.75rem;
+  padding-top: 1rem;
+}
+
+.sidebar {
+  min-width: 0;
+  padding-right: 1.5rem;
+  border-right: 1px solid var(--color-border);
+}
+
+.sidebarHeading {
+  margin: 0 0 0.7rem;
+  font-size: 1.35rem;
+}
+
+.sidebar nav {
+  max-height: 18rem;
+  overflow-y: auto;
+}
+
+.filters {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.filterLabel {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.range {
+  width: 100%;
+  margin: 0.75rem 0 0.2rem;
+  accent-color: var(--color-primary);
+}
+
+.rangeValues {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+}
+
+.results {
+  min-width: 0;
+}
+
+.toolbar,
+.controls,
+.viewControls {
+  display: flex;
+  align-items: center;
+}
+
+.toolbar {
+  min-height: 2.5rem;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.count,
+.controls {
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+}
+
+.count {
+  margin: 0;
+}
+
+.controls {
+  gap: 0.5rem;
+}
+
+.controls select {
+  max-width: 12rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--color-surface-secondary);
+  color: var(--color-text-primary);
+}
+
+.viewControls {
+  gap: 0.25rem;
+  margin-left: 0.5rem;
+}
+
+.viewControls button {
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--color-surface-secondary);
+  color: var(--color-primary);
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.viewControls button[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 48rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+  }
+}
