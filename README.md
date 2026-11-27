@@ -1,3 +1,46 @@
 # ili E-Commerce
 
 An e-commerce project for discovering products and managing an online shopping experience.
+
+## Features
+
+- Browse products and categories supplied by [DummyJSON](https://dummyjson.com/).
+- Filter products by category and maximum price, sort them, and switch between grid and list views.
+- View featured categories and new products on the home page.
+
+This project is a work in progress. The cart, wishlist, profile, and product detail pages are placeholders; the product card's cart and favorite buttons are not yet connected.
+
+## Tech stack
+
+React, TypeScript, Vite, React Router, TanStack Query, and CSS Modules. Tests use Vitest and React Testing Library.
+
+## Getting started
+
+Use Node.js 24 and npm. The app fetches product data from DummyJSON, so an internet connection is needed to browse products.
+
+```bash
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite in your browser.
+
+## Commands
+
+| Command            | Description                                          |
+| ------------------ | ---------------------------------------------------- |
+| `npm run dev`      | Start the development server.                        |
+| `npm run build`    | Type-check and create a production build in `dist/`. |
+| `npm run preview`  | Preview the production build locally.                |
+| `npm run lint`     | Run ESLint.                                          |
+| `npm test`         | Run Vitest in watch mode.                            |
+| `npm run test:run` | Run tests once.                                      |
+
+GitHub Actions runs `npm run test:run` on pull requests.
+
+## Project structure
+
+- `src/pages/` contains route pages.
+- `src/features/` contains feature-specific components, product API calls, and hooks.
+- `src/shared/` contains reusable components and utilities. See the [shared components guide](src/shared/components/README.md).
+- `src/styles/` contains shared design tokens.

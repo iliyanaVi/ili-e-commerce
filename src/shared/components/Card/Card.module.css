@@ -5,6 +5,44 @@
   color: var(--color-text-primary);
 }
 
+.shop,
+.shop-list {
+  background: transparent;
+}
+
+.shop .imageContainer,
+.shop-list .imageContainer {
+  aspect-ratio: 1;
+}
+
+.shop .favoriteButton,
+.shop-list .favoriteButton {
+  background: var(--color-overlay);
+  color: var(--color-text-inverse);
+}
+
+.shop .details,
+.shop-list .details {
+  gap: 0.35rem;
+  padding-top: 0.7rem;
+}
+
+.shop .title,
+.shop-list .title {
+  font-size: 1.2rem;
+}
+
+.shop .price,
+.shop-list .price {
+  font-size: 0.95rem;
+}
+
+.shop-list {
+  display: grid;
+  grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
 .imageContainer {
   position: relative;
   aspect-ratio: 1.08;

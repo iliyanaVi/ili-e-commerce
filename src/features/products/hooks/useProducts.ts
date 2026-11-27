@@ -5,10 +5,14 @@ import {
 
 import { useQuery } from "@tanstack/react-query";
 
-export function useProducts(limit: number) {
+export function useProducts(
+  limit: number | undefined = undefined,
+  category: string | null = null,
+) {
   return useQuery({
-    queryKey: ["products", { limit }],
-    queryFn: ({ signal }) => getProducts(undefined, { limit, signal }),
+    queryKey: ["products", { limit, category }],
+    queryFn: ({ signal }) =>
+      getProducts(category ?? undefined, { limit, signal }),
     select: (data) => data.products,
   });
 }

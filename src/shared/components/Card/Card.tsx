@@ -9,6 +9,7 @@ type Props = {
   isFavorite?: boolean;
   isAddingToCart?: boolean;
   disabled?: boolean;
+  variant?: "default" | "shop" | "shop-list";
   onAddToCart: (product: Product) => void;
   onToggleFavorite: (product: Product) => void;
 };
@@ -19,6 +20,7 @@ export default function Card({
   isFavorite = false,
   isAddingToCart = false,
   disabled = false,
+  variant = "default",
   onAddToCart,
   onToggleFavorite,
 }: Readonly<Props>) {
@@ -29,7 +31,7 @@ export default function Card({
       : `Rated ${rating} out of 5 from ${ratingCount} reviews`;
 
   return (
-    <article className={styles.card} aria-label={title}>
+    <article className={[styles.card, variant !== "default" && styles[variant]].filter(Boolean).join(" ")} aria-label={title}>
       <div className={styles.imageContainer}>
         <img
           className={styles.image}
