@@ -15,7 +15,7 @@ export default function FeaturedCategories() {
     { name: "Dresses", image: FashionImg, to: "/categories/womens-dresses" },
     { name: "Beauty", image: BeautyImg, to: "/categories/beauty" },
     { name: "Skin care", image: HealthImg, to: "/categories/skin-care" },
-    { name: "Pet supplies", image: PetsImg, to: "/categories/pet-supplies" },
+    { name: "Home Decoration", image: PetsImg, to: "/categories/home-decoration" },
     { name: "Bags", image: AccessoriesImg, to: "/categories/womens-bags" },
   ];
 
