@@ -5,6 +5,7 @@ An e-commerce project for discovering products and managing an online shopping e
 ## Features
 
 - Browse products and categories supplied by [DummyJSON](https://dummyjson.com/).
+- Browse category pages at `/categories/:categorySlug`; the existing `/shop?category=<slug>` links also work.
 - Filter products by category and maximum price, sort them, and switch between grid and list views.
 - View featured categories and new products on the home page.
 

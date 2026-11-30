@@ -20,6 +20,12 @@ export const router = createBrowserRouter([
         }),
       },
       {
+        path: "categories/:categorySlug",
+        lazy: async () => ({
+          Component: (await import("@/pages/CategoryPage/CategoryPage")).default,
+        }),
+      },
+      {
         path: "shop/:productId",
         lazy: async () => ({
           Component: (await import("@/pages/ProductPage/ProductPage")).default,

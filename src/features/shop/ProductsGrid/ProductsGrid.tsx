@@ -8,12 +8,16 @@ import { useState } from "react";
 
 type SortOrder = "featured" | "price-low" | "price-high" | "name";
 
-export default function ProductsGrid() {
+type Props = {
+  categorySlug?: string;
+};
+
+export default function ProductsGrid({ categorySlug }: Readonly<Props>) {
   const [searchParams] = useSearchParams();
   const [sort, setSort] = useState<SortOrder>("featured");
   const [view, setView] = useState<"grid" | "list">("grid");
   const [priceLimit, setPriceLimit] = useState<number | null>(null);
-  const activeCategory = searchParams.get("category");
+  const activeCategory = categorySlug ?? searchParams.get("category");
 
   const {
     data: fetchedProducts,
