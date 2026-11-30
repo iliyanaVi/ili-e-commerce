@@ -2,10 +2,11 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { createMemoryRouter, RouterProvider } from "react-router";
+import { matchRoutes, MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 import { getProductCategories, getProducts } from "@/features/products/api/productsApi";
 import { router } from "@/router";
+import CategoryPage from "./CategoryPage";
 
 vi.mock("@/features/products/api/productsApi", () => ({
   getProductCategories: vi.fn(),
@@ -24,14 +25,33 @@ afterEach(() => {
 });
 
 function renderRoute(path: string) {
-  const memoryRouter = createMemoryRouter(router.routes, { initialEntries: [path] });
   render(
     <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-      <RouterProvider router={memoryRouter} />
+      <MemoryRouter initialEntries={[path]}>
+        <Routes>
+          <Route path="/categories/:categorySlug" element={<CategoryPage />} />
+        </Routes>
+        <CurrentLocation />
+      </MemoryRouter>
     </QueryClientProvider>,
   );
-  return memoryRouter;
 }
+
+function CurrentLocation() {
+  const { pathname } = useLocation();
+  return <output aria-label="Current path">{pathname}</output>;
+}
+
+it("registers the category page for category URLs", async () => {
+  const match = matchRoutes(router.routes, "/categories/beauty")?.at(-1);
+  expect(match?.params.categorySlug).toBe("beauty");
+  expect(typeof match?.route.lazy).toBe("function");
+  if (typeof match?.route.lazy !== "function") {
+    throw new Error("Category route must have a lazy loader");
+  }
+  const routeModule = await match.route.lazy();
+  expect(routeModule.Component).toBe(CategoryPage);
+});
 
 it("loads category products, filters and sorts them, and navigates to another category", async () => {
   vi.mocked(getProductCategories).mockResolvedValue(categories);
@@ -47,7 +67,7 @@ it("loads category products, filters and sorts them, and navigates to another ca
     limit: category === "beauty" ? 2 : 1,
   }));
   const user = userEvent.setup();
-  const memoryRouter = renderRoute("/categories/beauty");
+  renderRoute("/categories/beauty");
 
   expect(await screen.findByRole("heading", { name: "Beauty", level: 1 })).toBeTruthy();
   const results = screen.getByRole("region", { name: "Products" });
@@ -66,7 +86,7 @@ it("loads category products, filters and sorts them, and navigates to another ca
   await user.click(within(nav).getByRole("link", { name: "Fragrances" }));
   expect(await screen.findByRole("heading", { name: "Fragrances", level: 1 })).toBeTruthy();
   expect(await screen.findByRole("article", { name: "Perfume" })).toBeTruthy();
-  expect(memoryRouter.state.location.pathname).toBe("/categories/fragrances");
+  expect(screen.getByLabelText("Current path").textContent).toBe("/categories/fragrances");
   expect(getProducts).toHaveBeenCalledWith("fragrances", expect.objectContaining({ signal: expect.any(AbortSignal) }));
 });
 
