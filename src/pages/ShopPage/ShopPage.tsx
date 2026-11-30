@@ -1,4 +1,5 @@
 import Container from "@/shared/components/Container/Container";
+import CategoryBanner from "@/shared/components/CategoryBanner/CategoryBanner";
 import { Link } from "react-router";
 import ProductsGrid from "@/features/shop/ProductsGrid/ProductsGrid";
 import styles from "./ShopPage.module.css";
@@ -25,17 +26,10 @@ export default function ShopPage() {
 
   return (
     <>
-      <section className={styles.hero} aria-labelledby="shop-heading">
-        <Container className={styles.heroContent}>
-          <p className={styles.eyebrow}>Shop</p>
-          <h1 id="shop-heading" className={styles.heading}>
-            Shop All
-          </h1>
-          <p className={styles.description}>
-            Discover our curated collection of timeless pieces.
-          </p>
-        </Container>
-      </section>
+      <CategoryBanner
+        title="Shop All"
+        description="Discover our curated collection of timeless pieces."
+      />
       <Container className={styles.content}>
         {isPending && <output>Loading categories…</output>}
         {isError && (
@@ -60,7 +54,7 @@ export default function ShopPage() {
             {featuredCategories?.map((category) => (
               <Link
                 key={category.slug}
-                to={`/shop?category=${encodeURIComponent(category.slug)}`}
+                to={`/categories/${encodeURIComponent(category.slug)}`}
                 className={styles.category}
               >
                 {categoryImages.has(category.slug) && (

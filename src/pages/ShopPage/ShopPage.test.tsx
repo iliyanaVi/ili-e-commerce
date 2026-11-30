@@ -46,10 +46,10 @@ it("renders the API categories with matching product images and category links",
 
   const nav = await screen.findByRole("navigation", { name: "Shop categories" });
   const beauty = within(nav).getByRole("link", { name: "Beauty" });
-  expect(beauty.getAttribute("href")).toBe("/shop?category=beauty");
+  expect(beauty.getAttribute("href")).toBe("/categories/beauty");
   expect(beauty.querySelector("img")?.getAttribute("src")).toBe("https://example.com/product.jpg");
   const newCategory = within(nav).getByRole("link", { name: "New category" });
-  expect(newCategory.getAttribute("href")).toBe("/shop?category=new%20category");
+  expect(newCategory.getAttribute("href")).toBe("/categories/new%20category");
   expect(newCategory.querySelector("img")).toBeNull();
 });
 

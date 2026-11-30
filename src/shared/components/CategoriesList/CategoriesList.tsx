@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from "react-router";
+import { Link, useMatch, useSearchParams } from "react-router";
 
 import styles from "./CategoriesList.module.css";
 import { useCategories } from "@/features/products/hooks/useCategories";
@@ -16,7 +16,8 @@ export default function CategoriesList({
 }: Readonly<Props>) {
   const { data: categories, isPending, isError } = useCategories();
   const [searchParams] = useSearchParams();
-  const activeCategory = searchParams.get("category");
+  const categoryMatch = useMatch("/categories/:categorySlug");
+  const activeCategory = categoryMatch?.params.categorySlug ?? searchParams.get("category");
 
   if (isPending) {
     return (
@@ -55,7 +56,7 @@ export default function CategoriesList({
           <li key={category.slug}>
             <Link
               className={styles.link}
-              to={`/shop?category=${encodeURIComponent(category.slug)}`}
+              to={`/categories/${encodeURIComponent(category.slug)}`}
               aria-current={
                 category.slug === activeCategory ? "true" : undefined
               }

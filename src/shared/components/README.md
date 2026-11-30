@@ -39,6 +39,11 @@ Flex layout with consistent spacing. `direction="column"` (default) or
 
 ## Components
 
+### `CategoryBanner`
+
+Reusable shop banner with a page heading and description, used by the shop and
+category pages.
+
 ### `Button`
 
 | Prop                                    | Notes                                                 |
