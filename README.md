@@ -10,7 +10,7 @@ An e-commerce project for discovering products and managing an online shopping e
 - View featured categories and new products on the home page.
 - View product details at `/products/:productId`, including an image gallery, availability, and related products.
 
-This project is a work in progress. The profile page is a placeholder.
+This project is a work in progress. The cart, wishlist, and profile pages are placeholders, and cart/favorite actions are not yet connected.
 
 ## Tech stack
 
