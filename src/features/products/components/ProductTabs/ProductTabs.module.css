@@ -1,0 +1,41 @@
+.productDetails {
+  margin-top: 3rem;
+}
+
+.tabList {
+  display: flex;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tabList button {
+  padding: 0.75rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tabList button[aria-selected="true"] {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.tabPanel {
+  padding-top: 1rem;
+}
+
+.reviews {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reviews p {
+  margin: 0.25rem 0;
+}

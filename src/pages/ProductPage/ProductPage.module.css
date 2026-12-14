@@ -1,0 +1,250 @@
+.page {
+  padding-block: 2rem 5rem;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--color-text-secondary);
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin-inline: auto;
+  align-items: flex-start;
+}
+
+.gallery {
+  width: 100%;
+  max-width: 40rem;
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.mainImage {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  width: 0;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: var(--color-surface-secondary);
+}
+
+.thumbnails {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  gap: 0.6rem;
+  margin-right: 0.75rem;
+}
+
+.thumbnails button {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  padding: 0;
+  border: 2px solid transparent;
+  background: var(--color-surface-secondary);
+  cursor: pointer;
+}
+
+.thumbnails button[aria-pressed="true"] {
+  border-color: var(--color-primary);
+}
+
+.thumbnails img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.info h1 {
+  margin: 0;
+  font-size: 3rem;
+  line-height: 1.05;
+}
+
+.category {
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  margin-top: 0;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.purchaseActions {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 25rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.quantityField {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.quantityLabel {
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.quantity {
+  display: grid;
+  grid-template-columns: repeat(3, 2.5rem);
+  height: 2.5rem;
+  width: fit-content;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.quantity button,
+.quantity output {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.quantity button {
+  cursor: pointer;
+  font-size: 1.25rem;
+}
+
+.addToCart,
+.wishlist {
+  min-height: 2.5rem;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.addToCart {
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: white;
+}
+
+.wishlist {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-text-secondary);
+  background: transparent;
+  color: inherit;
+}
+
+.wishlist span {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.purchaseActions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.discount {
+  color: var(--color-success);
+}
+
+.productDetails {
+  margin-top: 3rem;
+}
+
+.tabList {
+  display: flex;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tabList button {
+  padding: 0.75rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tabList button[aria-selected="true"] {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.tabPanel {
+  padding-top: 1rem;
+}
+
+.reviews {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reviews p {
+  margin: 0.25rem 0;
+}
+
+.description {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.page button:focus-visible,
+.page a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 48rem) {
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .gallery {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .mainImage {
+    order: -1;
+    flex: none;
+    width: 100%;
+  }
+
+  .thumbnails {
+    box-sizing: border-box;
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    margin: 0;
+    padding: 3px;
+  }
+
+  .info h1 {
+    font-size: 2.5rem;
+  }
+}

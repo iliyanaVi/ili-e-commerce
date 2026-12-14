@@ -6,6 +6,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { getProductCategories, getProducts } from "@/features/products/api/productsApi";
 import ProductsGrid from "./ProductsGrid";
+import gridStyles from "@/shared/components/Grid/Grid.module.css";
 
 vi.mock("@/features/products/api/productsApi", () => ({
   getProducts: vi.fn(),
@@ -74,6 +75,7 @@ it("filters, sorts and switches layouts", async () => {
   const results = screen.getByRole("region", { name: "Products" });
   await within(results).findByRole("article", { name: "First product" });
   expect(within(results).getByText("2 products")).toBeTruthy();
+  expect(within(results).getByRole("list").className).toContain(gridStyles.equalRows);
 
   await user.selectOptions(screen.getByLabelText("Sort by:"), "price-high");
   const items = within(results).getAllByRole("listitem");
@@ -81,6 +83,7 @@ it("filters, sorts and switches layouts", async () => {
 
   await user.click(screen.getByRole("button", { name: "List view" }));
   expect(screen.getByRole("button", { name: "List view" }).getAttribute("aria-pressed")).toBe("true");
+  expect(within(results).getByRole("list").className).not.toContain(gridStyles.equalRows);
 
   fireEvent.change(screen.getByLabelText("Price range"), { target: { value: "10" } });
   expect(within(results).getByText("1 product")).toBeTruthy();

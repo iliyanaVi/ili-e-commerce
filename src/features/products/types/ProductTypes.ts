@@ -6,6 +6,17 @@ export interface Product {
   price: number;
   description?: string;
   rating?: number;
+  brand?: string;
+  stock?: number;
+  discountPercentage?: number;
+  images?: string[];
+  reviews?: {
+    rating: number;
+    comment: string;
+    name?: string;
+    reviewerName?: string;
+    reviewerEmail?: string;
+  }[];
 }
 
 export interface ProductsResponse {

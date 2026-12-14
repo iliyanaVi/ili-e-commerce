@@ -5,6 +5,13 @@ import type {
   ProductsResponse,
 } from "@/features/products/types/ProductTypes";
 
+export class ProductNotFoundError extends Error {
+  constructor() {
+    super("Product not found");
+    this.name = "ProductNotFoundError";
+  }
+}
+
 export const getProducts = async (
   category?: string,
   { limit = 0, skip = 0, signal }: ProductPayload = {},
@@ -21,8 +28,16 @@ export const getProducts = async (
   return response.json();
 };
 
-export const getProduct = async (id: number): Promise<Product> => {
-  const response = await fetch(`https://dummyjson.com/products/${id}`);
+export const getProduct = async (
+  id: number,
+  signal?: AbortSignal,
+): Promise<Product> => {
+  const response = await fetch(`https://dummyjson.com/products/${id}`, {
+    signal,
+  });
+  if (response.status === 404) {
+    throw new ProductNotFoundError();
+  }
   if (!response.ok) {
     throw new Error(`Failed to fetch product: HTTP ${response.status}`);
   }

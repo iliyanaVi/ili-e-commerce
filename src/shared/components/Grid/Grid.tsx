@@ -6,12 +6,14 @@ type Props = ComponentPropsWithoutRef<"ul"> & {
   minItemWidth?: string;
   gap?: string;
   autoFit?: boolean;
+  equalRows?: boolean;
 };
 
 export default function Grid({
   minItemWidth = "16rem",
   gap = "1.5rem",
   autoFit = false,
+  equalRows = false,
   className,
   style,
   children,
@@ -19,7 +21,7 @@ export default function Grid({
 }: Readonly<Props>) {
   return (
     <ul
-      className={[styles.grid, className].filter(Boolean).join(" ")}
+      className={[styles.grid, equalRows && styles.equalRows, className].filter(Boolean).join(" ")}
       style={
         {
           "--grid-min-item": minItemWidth,

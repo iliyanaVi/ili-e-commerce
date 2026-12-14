@@ -4,6 +4,7 @@ import {
   getProduct,
   getProductCategories,
   getProducts,
+  ProductNotFoundError,
 } from "./productsApi";
 
 afterEach(() => {
@@ -52,6 +53,19 @@ test("fetches product by id", async () => {
   );
   const data = await getProduct(1);
   expect(data).toEqual(mockResponse);
+});
+
+test("passes the abort signal when fetching a product", async () => {
+  const controller = new AbortController();
+  const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) });
+  vi.stubGlobal("fetch", fetchMock);
+  await getProduct(1, controller.signal);
+  expect(fetchMock).toHaveBeenCalledWith("https://dummyjson.com/products/1", { signal: controller.signal });
+});
+
+test("distinguishes missing products from other request errors", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 404 }));
+  await expect(getProduct(123456)).rejects.toBeInstanceOf(ProductNotFoundError);
 });
 
 test("throws when the request fails", async () => {

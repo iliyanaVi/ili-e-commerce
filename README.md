@@ -8,8 +8,9 @@ An e-commerce project for discovering products and managing an online shopping e
 - Browse category pages at `/categories/:categorySlug`; the existing `/shop?category=<slug>` links also work.
 - Filter products by category and maximum price, sort them, and switch between grid and list views.
 - View featured categories and new products on the home page.
+- View product details at `/products/:productId`, including an image gallery, availability, and related products.
 
-This project is a work in progress. The cart, wishlist, profile, and product detail pages are placeholders; the product card's cart and favorite buttons are not yet connected.
+This project is a work in progress. The cart, wishlist, and profile pages are placeholders, and cart/favorite actions are not yet connected.
 
 ## Tech stack
 
