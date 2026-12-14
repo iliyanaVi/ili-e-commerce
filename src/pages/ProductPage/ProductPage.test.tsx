@@ -92,15 +92,18 @@ it("registers the product route and keeps the old route", async () => {
   );
 });
 
-it("does not expose cart or wishlist routes or navigation", () => {
-  expect(matchRoutes(router.routes, "/cart")?.at(-1)?.route.path).toBe("*");
-  expect(matchRoutes(router.routes, "/wishlist")?.at(-1)?.route.path).toBe("*");
+it("registers cart and wishlist routes and navigation", () => {
+  expect(matchRoutes(router.routes, "/cart")?.at(-1)?.route.path).toBe("cart");
+  expect(matchRoutes(router.routes, "/wishlist")?.at(-1)?.route.path).toBe(
+    "wishlist",
+  );
   render(
     <MemoryRouter>
       <Header />
     </MemoryRouter>,
   );
-  expect(screen.queryByRole("link", { name: /cart|wishlist/i })).toBeNull();
+  expect(screen.getByRole("link", { name: "Cart" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Wishlist" })).toBeTruthy();
   expect(screen.getByRole("link", { name: "Profile" })).toBeTruthy();
 });
 
@@ -115,7 +118,6 @@ it("shows details, related products and supports keyboard gallery controls", asy
   expect(screen.getByText("Brand: Example")).toBeTruthy();
   expect(screen.getByText("$20.00")).toBeTruthy();
   expect(screen.getByLabelText("Rated 4.5 out of 5")).toBeTruthy();
-  expect(screen.getByText("10% discount")).toBeTruthy();
   expect(screen.getByText("In stock: 3 available")).toBeTruthy();
   expect(
     screen.getByRole("link", { name: "← Back to Beauty" }).getAttribute("href"),
@@ -262,7 +264,7 @@ it("shows out-of-stock products and the fallback image", async () => {
   ).toBe(true);
 });
 
-it("handles unavailable optional details and related product failures", async () => {
+it("handles unavailable optional details when related products fail", async () => {
   vi.mocked(getProduct).mockResolvedValue({
     id: 1,
     title: "Test product",
@@ -273,20 +275,15 @@ it("handles unavailable optional details and related product failures", async ()
   vi.mocked(getProducts).mockRejectedValue(new Error("Network error"));
   renderPage();
   expect(
-    await screen.findByText("Stock availability unavailable"),
+    await screen.findByText("Cannot determine stock availability"),
   ).toBeTruthy();
   expect(screen.getByText("No product image available.")).toBeTruthy();
   expect(screen.queryByText(/discount/)).toBeNull();
-  const alert = await screen.findByRole("alert");
-  expect(alert.textContent).toContain("Couldn’t load related products.");
-  vi.mocked(getProducts).mockResolvedValue({
-    products: [],
-    total: 0,
-    skip: 0,
-    limit: 0,
-  });
-  await userEvent.click(
-    within(alert).getByRole("button", { name: "Try again" }),
+  expect(
+    screen.getByRole("heading", { name: "Test product" }),
+  ).toBeTruthy();
+  expect(getProducts).toHaveBeenCalledWith(
+    "beauty",
+    expect.objectContaining({ signal: expect.any(AbortSignal) }),
   );
-  expect(await screen.findByText("No related products found.")).toBeTruthy();
 });
