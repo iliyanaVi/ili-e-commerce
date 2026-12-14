@@ -34,7 +34,7 @@ export default function NewProducts() {
         )}
 
         {products && (
-          <Grid minItemWidth="14rem" gap="1.5rem" autoFit>
+          <Grid minItemWidth="14rem" gap="1.5rem" autoFit equalRows>
             {products.map((product) => (
               <li key={product.id}>
                 <Card

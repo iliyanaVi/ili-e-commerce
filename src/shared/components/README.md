@@ -15,6 +15,7 @@ Centers content, max width `120rem`, with responsive side padding
 Responsive list grid. Columns auto-fill based on `minItemWidth` (no media
 queries needed) and collapse to one column on narrow screens. Renders a `<ul>`,
 so children must be `<li>`.
+Set `equalRows` when every row should have the same height, such as a product grid.
 
 ```tsx
 <Grid minItemWidth="16rem" gap="1.5rem" aria-label="Products">
@@ -64,8 +65,8 @@ category pages.
 
 ### `Card`
 
-Product card (`<article>`): image, favorite toggle, title, price, optional
-rating, and add-to-cart.
+Product card (`<article>`): the card links to the product page. Favorite and
+add-to-cart buttons appear when their callbacks are provided.
 
 | Prop                              | Notes                                     |
 | --------------------------------- | ----------------------------------------- |
@@ -75,7 +76,7 @@ rating, and add-to-cart.
 | `isAddingToCart`                  | Puts the cart button in its loading state |
 | `disabled`                        | Disables favorite and cart actions        |
 | `variant`                         | `default`, `shop`, or `shop-list` layout  |
-| `onAddToCart`, `onToggleFavorite` | Required; receive the product             |
+| `onAddToCart`, `onToggleFavorite` | Optional; receive the product             |
 
 ## States
 

@@ -140,6 +140,7 @@ export default function ProductsGrid({ categorySlug }: Readonly<Props>) {
             <Grid
               minItemWidth="13rem"
               gap="1.25rem"
+              equalRows={view === "grid"}
               className={view === "list" ? styles.list : undefined}
             >
               {visibleProducts.map((product) => (
