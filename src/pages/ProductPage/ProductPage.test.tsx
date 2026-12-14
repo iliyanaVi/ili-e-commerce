@@ -1,10 +1,10 @@
+// @vitest-environment jsdom
 import { MemoryRouter, Route, Routes, matchRoutes } from "react-router";
 import {
   ProductNotFoundError,
   getProduct,
   getProducts,
 } from "@/features/products/api/productsApi";
-// @vitest-environment jsdom
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
