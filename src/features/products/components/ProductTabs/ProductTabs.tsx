@@ -87,8 +87,8 @@ export function ProductTabs({ product }: Readonly<{ product: Product }>) {
       >
         {product.reviews?.length ? (
           <ul className={styles.reviews}>
-            {product.reviews.map((review) => (
-              <li key={review.reviewerEmail}>
+            {product.reviews.map((review, index) => (
+              <li key={`${review.reviewerEmail ?? review.reviewerName ?? review.name ?? "anonymous"}-${index}`}>
                 <p>
                   <strong>
                     {review.reviewerName || review.name || "Anonymous"}
