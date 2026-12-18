@@ -42,7 +42,9 @@ export default function CartCard({ item }: Readonly<CartCardProps>) {
             >
               −
             </button>
-            <span aria-hidden="true">{quantity}</span>
+            <output aria-live="polite" aria-label="Quantity">
+              {quantity}
+            </output>
             <button
               onClick={() => addItem(product)}
               type="button"
