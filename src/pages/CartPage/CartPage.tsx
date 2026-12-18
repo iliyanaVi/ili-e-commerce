@@ -104,9 +104,15 @@ export default function CartPage() {
               </button>
             </div>
 
-            <button className={styles.checkout} type="button">
+            <button
+              className={styles.checkout}
+              type="button"
+              disabled
+              aria-describedby="checkout-unavailable"
+            >
               Proceed to checkout
             </button>
+            <p id="checkout-unavailable">Checkout is not available yet.</p>
             <p className={styles.secureNote}>
               <CartIcon name="lock" />
               Secure checkout with SSL encryption
