@@ -39,6 +39,8 @@ Open the local URL printed by Vite in your browser.
 | `npm run test:run` | Run tests once.                                      |
 
 GitHub Actions runs `npm run test:run` on pull requests.
+Browser-environment tests use jsdom's local storage, including on Node versions
+that expose an experimental `localStorage` global.
 
 ## Project structure
 

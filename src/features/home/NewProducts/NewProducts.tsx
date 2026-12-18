@@ -3,11 +3,14 @@ import Container from "@/shared/components/Container/Container";
 import Eyebrow from "@/shared/components/Eyebrow/Eyebrow";
 import Grid from "@/shared/components/Grid/Grid";
 import { Link } from "react-router";
+import { showFlashNotification } from "@/shared/components/FlashNotication/flashNotificationStore";
 import styles from "./NewProducts.module.css";
+import { useCartStore } from "@/features/cart/store/cartStore";
 import { useFeaturedProducts } from "@/features/products/hooks/useProducts";
 
 export default function NewProducts() {
   const { data: products, isPending, isError, refetch } = useFeaturedProducts();
+  const addItem = useCartStore((state) => state.addItem);
 
   return (
     <section className={styles.section} aria-labelledby="new-products-heading">
@@ -39,7 +42,13 @@ export default function NewProducts() {
               <li key={product.id}>
                 <Card
                   product={product}
-                  onAddToCart={() => {}}
+                  onAddToCart={() => {
+                    addItem(product);
+                    showFlashNotification({
+                      message: "Added to cart.",
+                      variant: "success",
+                    });
+                  }}
                   onToggleFavorite={() => {}}
                 />
               </li>

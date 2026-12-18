@@ -2,8 +2,13 @@ import CategoriesDropdown from "@/shared/components/CategoriesDropdown/Categorie
 import Container from "@/shared/components/Container/Container";
 import { NavLink } from "react-router";
 import styles from "@/shared/components/Header/Header.module.css";
+import { useCartStore } from "@/features/cart/store/cartStore";
 
 export default function Header() {
+  const itemCount = useCartStore((state) =>
+    state.items.reduce((total, item) => total + item.quantity, 0),
+  );
+
   return (
     <header className={styles.header}>
       <div className={styles.topBar}>
@@ -37,7 +42,7 @@ export default function Header() {
               Wishlist
             </NavLink>
             <NavLink className={styles.utilityLink} to="/cart">
-              Cart
+              Cart ({itemCount})
             </NavLink>
             <NavLink className={styles.utilityLink} to="/profile">
               Profile

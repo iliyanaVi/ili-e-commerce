@@ -1,7 +1,9 @@
 import Card from "@/shared/components/Card/Card";
 import CategoriesList from "@/shared/components/CategoriesList/CategoriesList";
 import Grid from "@/shared/components/Grid/Grid";
+import { showFlashNotification } from "@/shared/components/FlashNotication/flashNotificationStore";
 import styles from "./ProductsGrid.module.css";
+import { useCartStore } from "@/features/cart/store/cartStore";
 import { useProducts } from "@/features/products/hooks/useProducts";
 import { useSearchParams } from "react-router";
 import { useState } from "react";
@@ -17,6 +19,8 @@ export default function ProductsGrid({ categorySlug }: Readonly<Props>) {
   const [sort, setSort] = useState<SortOrder>("featured");
   const [view, setView] = useState<"grid" | "list">("grid");
   const [priceLimit, setPriceLimit] = useState<number | null>(null);
+  const addItem = useCartStore((state) => state.addItem);
+
   const activeCategory = categorySlug ?? searchParams.get("category");
 
   const {
@@ -148,7 +152,13 @@ export default function ProductsGrid({ categorySlug }: Readonly<Props>) {
                   <Card
                     product={product}
                     variant={view === "list" ? "shop-list" : "shop"}
-                    onAddToCart={() => {}}
+                    onAddToCart={() => {
+                      addItem(product);
+                      showFlashNotification({
+                        message: "Added to cart.",
+                        variant: "success",
+                      });
+                    }}
                     onToggleFavorite={() => {}}
                   />
                 </li>
