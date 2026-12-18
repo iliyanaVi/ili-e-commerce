@@ -7,9 +7,10 @@ import {
 } from "@/features/products/api/productsApi";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { act, cleanup, render, screen, within } from "@testing-library/react";
 
 import Header from "@/shared/components/Header/Header";
+import { useCartStore } from "@/features/cart/store/cartStore";
 import type { Product } from "@/features/products/types/ProductTypes";
 import ProductPage from "./ProductPage";
 import { router } from "@/router";
@@ -61,6 +62,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  useCartStore.getState().clearCart();
   vi.resetAllMocks();
   vi.restoreAllMocks();
 });
@@ -102,9 +104,14 @@ it("registers cart and wishlist routes and navigation", () => {
       <Header />
     </MemoryRouter>,
   );
-  expect(screen.getByRole("link", { name: "Cart" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Cart (0)" })).toBeTruthy();
   expect(screen.getByRole("link", { name: "Wishlist" })).toBeTruthy();
   expect(screen.getByRole("link", { name: "Profile" })).toBeTruthy();
+  act(() => {
+    useCartStore.getState().addItem(product);
+    useCartStore.getState().addItem(product);
+  });
+  expect(screen.getByRole("link", { name: "Cart (2)" })).toBeTruthy();
 });
 
 it("shows details, related products and supports keyboard gallery controls", async () => {
