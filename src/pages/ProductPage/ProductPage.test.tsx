@@ -178,6 +178,22 @@ it("updates quantity within stock limits and toggles the wishlist UI", async () 
   expect(wishlist.getAttribute("aria-pressed")).toBe("false");
 });
 
+it("adds the selected quantity to new and existing cart items", async () => {
+  const user = userEvent.setup();
+  renderPage();
+  const increase = await screen.findByRole("button", {
+    name: "Increase quantity",
+  });
+  await user.click(increase);
+  await user.click(increase);
+  await user.click(screen.getByRole("button", { name: "Add to cart" }));
+  expect(useCartStore.getState().items).toEqual([{ product, quantity: 3 }]);
+
+  await user.click(screen.getByRole("button", { name: "Decrease quantity" }));
+  await user.click(screen.getByRole("button", { name: "Add to cart" }));
+  expect(useCartStore.getState().items).toEqual([{ product, quantity: 5 }]);
+});
+
 it("switches between product information tabs with mouse and keyboard", async () => {
   vi.mocked(getProduct).mockResolvedValue({
     ...product,

@@ -50,3 +50,26 @@ it("persists product details and rehydrates the cart", async () => {
   await useCartStore.persist.rehydrate();
   expect(useCartStore.getState().items).toEqual([{ product, quantity: 2 }]);
 });
+
+it("adds an explicit quantity to new and existing items", () => {
+  useCartStore.getState().addItem(product, 3);
+  expect(useCartStore.getState().items).toEqual([{ product, quantity: 3 }]);
+
+  useCartStore.getState().addItem(product, 2);
+  useCartStore.getState().addItem(product);
+  expect(useCartStore.getState().items).toEqual([{ product, quantity: 6 }]);
+  expect(JSON.parse(localStorage.getItem("cart") ?? "null").state.items).toEqual([
+    { product, quantity: 6 },
+  ]);
+});
+
+it("rejects invalid quantities without changing the cart", () => {
+  useCartStore.getState().addItem(product);
+  for (const quantity of [0, -1, 1.5, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1]) {
+    expect(() => useCartStore.getState().addItem(product, quantity)).toThrow(RangeError);
+  }
+  expect(() =>
+    useCartStore.getState().addItem(product, Number.MAX_SAFE_INTEGER),
+  ).toThrow(RangeError);
+  expect(useCartStore.getState().items).toEqual([{ product, quantity: 1 }]);
+});

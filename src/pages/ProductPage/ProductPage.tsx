@@ -173,7 +173,7 @@ function ProductDetails({ product }: Readonly<{ product: Product }>) {
               type="button"
               className={styles.addToCart}
               onClick={() => {
-                addItem(product);
+                addItem(product, quantity);
                 showFlashNotification({
                   message: "Added to cart.",
                   variant: "success",
