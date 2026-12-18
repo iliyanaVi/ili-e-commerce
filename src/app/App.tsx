@@ -1,6 +1,7 @@
 import { Outlet, useNavigation } from "react-router";
 
 import Footer from "@/shared/components/Footer/Footer";
+import { FlashNotication } from "@/shared/components/FlashNotication/FlashNotication";
 import Header from "@/shared/components/Header/Header";
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
         <Outlet />
       </main>
       <Footer />
+      <FlashNotication />
     </div>
   );
 }

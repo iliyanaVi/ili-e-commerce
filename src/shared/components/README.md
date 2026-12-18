@@ -40,6 +40,25 @@ Flex layout with consistent spacing. `direction="column"` (default) or
 
 ## Components
 
+### `FlashNotication`
+
+The app renders one global notification host. Call `showFlashNotification` from
+any component or other client code:
+
+```tsx
+import { showFlashNotification } from "@/shared/components/FlashNotication/flashNotificationStore";
+
+showFlashNotification({ message: "Added to cart.", variant: "success" });
+```
+
+Variants are `success`, `error`, `info` (the default), and `warning`.
+Notifications stack with the newest above the oldest and disappear individually
+after three seconds; each can also be dismissed manually. Errors are announced
+as alerts; other variants use a polite status announcement. Do not include
+actions that require a response or essential information in a temporary
+notification. Expiring notifications fade and collapse during their final
+250ms; this transition is disabled when reduced motion is requested.
+
 ### `CategoryBanner`
 
 Reusable shop banner with a page heading and description, used by the shop and

@@ -13,7 +13,9 @@ export function RelatedProducts({ product }: Readonly<{ product: Product }>) {
   const related =
     data?.filter((item) => item.id !== product.id).slice(0, 4) ?? [];
 
-if (!isPending && !isError && !related.length) return null;
+  if (!isPending && !isError && !related.length) {
+    return null;
+  }
 
   return (
     <section className={styles.related} aria-labelledby="related-heading">

@@ -1,7 +1,7 @@
 import AddToCartButton from "@/shared/components/AddToCartButton/AddToCartButton";
+import { Link } from "react-router";
 import type { Product } from "@/features/products/types/ProductTypes";
 import { currencyFormatter } from "@/shared/utils/utils";
-import { Link } from "react-router";
 import styles from "./Card.module.css";
 
 type Props = {
@@ -32,7 +32,12 @@ export default function Card({
       : `Rated ${rating} out of 5 from ${ratingCount} reviews`;
 
   return (
-    <article className={[styles.card, variant !== "default" && styles[variant]].filter(Boolean).join(" ")} aria-label={title}>
+    <article
+      className={[styles.card, variant !== "default" && styles[variant]]
+        .filter(Boolean)
+        .join(" ")}
+      aria-label={title}
+    >
       <div className={styles.imageContainer}>
         <img
           className={styles.image}

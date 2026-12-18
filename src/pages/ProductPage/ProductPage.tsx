@@ -9,7 +9,9 @@ import type { Product } from "@/features/products/types/ProductTypes";
 import { ProductTabs } from "@/features/products/components/ProductTabs/ProductTabs";
 import { RelatedProducts } from "@/features/products/components/RelatedProducts/RelatedProducts";
 import { currencyFormatter } from "@/shared/utils/utils";
+import { showFlashNotification } from "@/shared/components/FlashNotication/flashNotificationStore";
 import styles from "./ProductPage.module.css";
+import { useCartStore } from "@/features/cart/store/cartStore";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -70,6 +72,7 @@ function ProductDetails({ product }: Readonly<{ product: Product }>) {
   const [selectedImage, setSelectedImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [wishlisted, setWishlisted] = useState(false);
+  const addItem = useCartStore((state) => state.addItem);
 
   const outOfStock = product.stock !== undefined && product.stock <= 0;
   let stockMessage = `In stock: ${product.stock} available`;
@@ -169,6 +172,13 @@ function ProductDetails({ product }: Readonly<{ product: Product }>) {
             <button
               type="button"
               className={styles.addToCart}
+              onClick={() => {
+                addItem(product);
+                showFlashNotification({
+                  message: "Added to cart.",
+                  variant: "success",
+                });
+              }}
               disabled={outOfStock}
             >
               Add to cart
