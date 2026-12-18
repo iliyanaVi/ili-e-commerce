@@ -94,8 +94,14 @@ export default function CartPage() {
               <label className={styles.visuallyHidden} htmlFor="coupon-code">
                 Enter coupon code
               </label>
-              <input id="coupon-code" placeholder="Enter coupon code" />
-              <button type="button">Apply</button>
+              <input
+                id="coupon-code"
+                placeholder="Coupons are not available yet"
+                disabled
+              />
+              <button type="button" disabled>
+                Apply
+              </button>
             </div>
 
             <button className={styles.checkout} type="button">
