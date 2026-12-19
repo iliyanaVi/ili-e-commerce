@@ -42,6 +42,20 @@ GitHub Actions runs `npm run test:run` on pull requests.
 Browser-environment tests use jsdom's local storage, including on Node versions
 that expose an experimental `localStorage` global.
 
+## GitHub Pages deployment
+
+In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
+The deployment workflow builds and publishes `dist/` when changes are pushed
+to `main`; it can also be started manually from the Actions tab. The site is
+available at `https://iliyanavi.github.io/ili-e-commerce/` after deployment.
+
+Vite's base path and the router basename support hosting under `/ili-e-commerce/`.
+GitHub Pages serves `public/404.html` for direct visits to nested routes; it
+redirects to the app, which restores the original path, query, and fragment.
+This requires JavaScript, and the initial response for a nested route is a 404.
+If the repository name or hosting path changes, update the base in
+`vite.config.ts` and the redirect target in `public/404.html`.
+
 ## Project structure
 
 - `src/pages/` contains route pages.
