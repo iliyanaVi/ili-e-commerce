@@ -6,14 +6,14 @@ import {
   getProducts,
 } from "@/features/products/api/productsApi";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { act, cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import Header from "@/shared/components/Header/Header";
-import { useCartStore } from "@/features/cart/store/cartStore";
 import type { Product } from "@/features/products/types/ProductTypes";
 import ProductPage from "./ProductPage";
 import { router } from "@/router";
+import { useCartStore } from "@/features/cart/store/cartStore";
 import userEvent from "@testing-library/user-event";
 
 vi.mock("@/features/products/api/productsApi", async (importOriginal) => {
@@ -84,6 +84,14 @@ function renderPage(path = "/products/1") {
 }
 
 it("registers the product route and keeps the old route", async () => {
+  expect(router.basename).toBe("/ili-e-commerce/");
+  expect(
+    matchRoutes(
+      router.routes,
+      "/ili-e-commerce/products/1",
+      router.basename,
+    )?.at(-1)?.params.productId,
+  ).toBe("1");
   const match = matchRoutes(router.routes, "/products/1")?.at(-1);
   expect(match?.params.productId).toBe("1");
   if (typeof match?.route.lazy !== "function")
@@ -302,9 +310,7 @@ it("handles unavailable optional details when related products fail", async () =
   ).toBeTruthy();
   expect(screen.getByText("No product image available.")).toBeTruthy();
   expect(screen.queryByText(/discount/)).toBeNull();
-  expect(
-    screen.getByRole("heading", { name: "Test product" }),
-  ).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "Test product" })).toBeTruthy();
   expect(getProducts).toHaveBeenCalledWith(
     "beauty",
     expect.objectContaining({ signal: expect.any(AbortSignal) }),

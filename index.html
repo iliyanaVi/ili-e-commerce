@@ -4,6 +4,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ili e-commerce</title>
+    <script>
+      const base = "%BASE_URL%";
+      const params = new URLSearchParams(window.location.search);
+      const redirect = params.get("__spa_redirect");
+      if (
+        window.location.pathname === base &&
+        params.size === 1 &&
+        redirect?.startsWith(base)
+      ) {
+        const target = new URL(redirect, window.location.origin);
+        if (
+          target.origin === window.location.origin &&
+          target.pathname.startsWith(base)
+        ) {
+          window.history.replaceState(
+            null,
+            "",
+            target.pathname + target.search + target.hash,
+          );
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

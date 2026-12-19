@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting</title>
+    <script>
+      const target = new URL("/ili-e-commerce/", window.location.origin);
+      target.searchParams.set(
+        "__spa_redirect",
+        window.location.pathname +
+          window.location.search +
+          window.location.hash,
+      );
+      window.location.replace(target.href);
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to the requested page. JavaScript is required.</p>
+  </body>
+</html>
