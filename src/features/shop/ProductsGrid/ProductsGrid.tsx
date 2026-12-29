@@ -7,6 +7,7 @@ import { useCartStore } from "@/features/cart/store/cartStore";
 import { useProducts } from "@/features/products/hooks/useProducts";
 import { useSearchParams } from "react-router";
 import { useState } from "react";
+import { useWishlistStore } from "@/features/wishlist/store/wishlistStore";
 
 type SortOrder = "featured" | "price-low" | "price-high" | "name";
 
@@ -20,6 +21,8 @@ export default function ProductsGrid({ categorySlug }: Readonly<Props>) {
   const [view, setView] = useState<"grid" | "list">("grid");
   const [priceLimit, setPriceLimit] = useState<number | null>(null);
   const addItem = useCartStore((state) => state.addItem);
+  const toggleItemWishlist = useWishlistStore((state) => state.toggleItem);
+  const wishlistItems = useWishlistStore((state) => state.items);
 
   const activeCategory = categorySlug ?? searchParams.get("category");
 
@@ -152,6 +155,7 @@ export default function ProductsGrid({ categorySlug }: Readonly<Props>) {
                   <Card
                     product={product}
                     variant={view === "list" ? "shop-list" : "shop"}
+                    isFavorite={wishlistItems.includes(product.id)}
                     onAddToCart={() => {
                       addItem(product);
                       showFlashNotification({
@@ -159,7 +163,9 @@ export default function ProductsGrid({ categorySlug }: Readonly<Props>) {
                         variant: "success",
                       });
                     }}
-                    onToggleFavorite={() => {}}
+                    onToggleFavorite={() => {
+                      toggleItemWishlist(product);
+                    }}
                   />
                 </li>
               ))}

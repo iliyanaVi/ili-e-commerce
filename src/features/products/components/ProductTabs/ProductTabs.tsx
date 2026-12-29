@@ -1,5 +1,4 @@
-import type { Product } from "@/features/products/types/ProductTypes";
-
+import type { Product } from "@/shared/types/types";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import styles from "./ProductTabs.module.css";
 
@@ -88,7 +87,9 @@ export function ProductTabs({ product }: Readonly<{ product: Product }>) {
         {product.reviews?.length ? (
           <ul className={styles.reviews}>
             {product.reviews.map((review, index) => (
-              <li key={`${review.reviewerEmail ?? review.reviewerName ?? review.name ?? "anonymous"}-${index}`}>
+              <li
+                key={`${review.reviewerEmail ?? review.reviewerName ?? review.name ?? "anonymous"}-${index}`}
+              >
                 <p>
                   <strong>
                     {review.reviewerName || review.name || "Anonymous"}

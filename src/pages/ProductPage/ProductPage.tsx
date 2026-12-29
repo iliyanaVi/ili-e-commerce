@@ -5,7 +5,8 @@ import {
 } from "@/features/products/api/productsApi";
 
 import Container from "@/shared/components/Container/Container";
-import type { Product } from "@/features/products/types/ProductTypes";
+import FavoriteIcon from "@/shared/components/FavoriteIcon/FavoriteIcon";
+import type { Product } from "@/shared/types/types";
 import { ProductTabs } from "@/features/products/components/ProductTabs/ProductTabs";
 import { RelatedProducts } from "@/features/products/components/RelatedProducts/RelatedProducts";
 import { currencyFormatter } from "@/shared/utils/utils";
@@ -14,6 +15,7 @@ import styles from "./ProductPage.module.css";
 import { useCartStore } from "@/features/cart/store/cartStore";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { useWishlistStore } from "@/features/wishlist/store/wishlistStore";
 
 export default function ProductPage() {
   const { productId } = useParams<{ productId: string }>();
@@ -71,8 +73,11 @@ export default function ProductPage() {
 function ProductDetails({ product }: Readonly<{ product: Product }>) {
   const [selectedImage, setSelectedImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
-  const [wishlisted, setWishlisted] = useState(false);
   const addItem = useCartStore((state) => state.addItem);
+  const wishlisted = useWishlistStore((state) =>
+    state.items.includes(product.id),
+  );
+  const toggleItemWishlist = useWishlistStore((state) => state.toggleItem);
 
   const outOfStock = product.stock !== undefined && product.stock <= 0;
   let stockMessage = `In stock: ${product.stock} available`;
@@ -187,10 +192,10 @@ function ProductDetails({ product }: Readonly<{ product: Product }>) {
               type="button"
               className={styles.wishlist}
               aria-pressed={wishlisted}
-              onClick={() => setWishlisted((current) => !current)}
+              onClick={() => toggleItemWishlist(product)}
             >
-              <span aria-hidden="true">{wishlisted ? "♥" : "♡"}</span>
-              {wishlisted ? "Saved to wishlist" : "Save to wishlist"}
+              {wishlisted ? "Remove from wishlist" : "Add to wishlist"}
+              <FavoriteIcon isFavorite={wishlisted} />
             </button>
           </div>
         </div>

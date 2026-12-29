@@ -9,6 +9,7 @@ import {
   within,
 } from "@testing-library/react";
 import {
+  getProduct,
   getProductCategories,
   getProducts,
 } from "@/features/products/api/productsApi";
@@ -20,9 +21,14 @@ import ProductsGrid from "./ProductsGrid";
 import gridStyles from "@/shared/components/Grid/Grid.module.css";
 import { useCartStore } from "@/features/cart/store/cartStore";
 import { useFlashNotificationStore } from "@/shared/components/FlashNotication/flashNotificationStore";
+import { useWishlistStore } from "@/features/wishlist/store/wishlistStore";
 import userEvent from "@testing-library/user-event";
 
-vi.mock("@/features/products/api/productsApi", () => ({
+vi.mock("@/features/products/api/productsApi", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@/features/products/api/productsApi")
+  >()),
+  getProduct: vi.fn(),
   getProducts: vi.fn(),
   getProductCategories: vi.fn().mockResolvedValue([]),
 }));
@@ -30,6 +36,7 @@ vi.mock("@/features/products/api/productsApi", () => ({
 afterEach(() => {
   cleanup();
   useCartStore.getState().clearCart();
+  useWishlistStore.setState({ items: [] });
   useFlashNotificationStore.setState({ notifications: [] });
   vi.clearAllMocks();
 });
@@ -51,6 +58,28 @@ function renderGrid(path = "/shop") {
     </QueryClientProvider>,
   );
 }
+
+it("updates the favorite heart and wishlist when a product is toggled", async () => {
+  mockProducts();
+  const user = userEvent.setup();
+  renderGrid();
+
+  const add = await screen.findByRole("button", {
+    name: "Add First product to favorites",
+  });
+  expect(add.querySelector("svg")?.getAttribute("fill")).toBe("none");
+  await user.click(add);
+  const remove = screen.getByRole("button", {
+    name: "Remove First product from favorites",
+  });
+  expect(remove.getAttribute("aria-pressed")).toBe("true");
+  expect(remove.querySelector("svg")?.getAttribute("fill")).toBe("darkred");
+  expect(useWishlistStore.getState().items).toEqual([1]);
+  await user.click(remove);
+  expect(add.getAttribute("aria-pressed")).toBe("false");
+  expect(add.querySelector("svg")?.getAttribute("fill")).toBe("none");
+  expect(useWishlistStore.getState().items).toEqual([]);
+});
 
 function mockProducts() {
   vi.mocked(getProducts).mockResolvedValue({
@@ -161,7 +190,7 @@ it("shows an error and retries failed requests", async () => {
   ).toBeTruthy();
 });
 
-it("adds complete products to the cart and updates cart quantities", async () => {
+it("adds products to the cart and updates cart quantities", async () => {
   mockProducts();
   const user = userEvent.setup();
   renderGrid();
@@ -179,26 +208,28 @@ it("adds complete products to the cart and updates cart quantities", async () =>
       .filter((element) => element.textContent === "Added to cart."),
   ).toHaveLength(2);
   expect(useCartStore.getState().items).toEqual([
-    {
-      product: {
-        id: 1,
-        title: "First product",
-        thumbnail: "https://example.com/first.jpg",
-        category: "beauty",
-        price: 10,
-        description: "First product description",
-      },
-      quantity: 2,
-    },
+    { productId: 1, quantity: 2 },
   ]);
 
+  vi.mocked(getProduct).mockResolvedValue({
+    id: 1,
+    title: "First product",
+    thumbnail: "https://example.com/first.jpg",
+    category: "beauty",
+    price: 10,
+    description: "First product description",
+  });
   cleanup();
   render(
-    <MemoryRouter>
-      <CartPage />
-    </MemoryRouter>,
+    <QueryClientProvider client={new QueryClient()}>
+      <MemoryRouter>
+        <CartPage />
+      </MemoryRouter>
+    </QueryClientProvider>,
   );
-  expect(screen.getByRole("heading", { name: "First product" })).toBeTruthy();
+  expect(
+    await screen.findByRole("heading", { name: "First product" }),
+  ).toBeTruthy();
   expect(screen.getByText("First product description")).toBeTruthy();
   expect(
     screen.getByRole("img", { name: "First product" }).getAttribute("src"),
@@ -232,9 +263,11 @@ it("adds complete products to the cart and updates cart quantities", async () =>
 
 it("shows an empty cart state with a link to the shop", () => {
   render(
-    <MemoryRouter>
-      <CartPage />
-    </MemoryRouter>,
+    <QueryClientProvider client={new QueryClient()}>
+      <MemoryRouter>
+        <CartPage />
+      </MemoryRouter>
+    </QueryClientProvider>,
   );
 
   expect(
@@ -266,9 +299,11 @@ it("clears every item and persists the empty cart", async () => {
     price: 20,
   });
   render(
-    <MemoryRouter>
-      <CartPage />
-    </MemoryRouter>,
+    <QueryClientProvider client={new QueryClient()}>
+      <MemoryRouter>
+        <CartPage />
+      </MemoryRouter>
+    </QueryClientProvider>,
   );
 
   expect(screen.getByRole("heading", { name: "Your items (2)" })).toBeTruthy();

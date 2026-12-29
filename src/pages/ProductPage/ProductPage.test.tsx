@@ -2,6 +2,7 @@
 import { MemoryRouter, Route, Routes, matchRoutes } from "react-router";
 import {
   ProductNotFoundError,
+  getFeaturedProducts,
   getProduct,
   getProducts,
 } from "@/features/products/api/productsApi";
@@ -10,10 +11,13 @@ import { act, cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import Header from "@/shared/components/Header/Header";
-import type { Product } from "@/features/products/types/ProductTypes";
+import NewProducts from "@/features/home/NewProducts/NewProducts";
+import type { Product } from "@/shared/types/types";
 import ProductPage from "./ProductPage";
+import WishlistPage from "@/pages/WishlistPage/WishlistPage";
 import { router } from "@/router";
 import { useCartStore } from "@/features/cart/store/cartStore";
+import { useWishlistStore } from "@/features/wishlist/store/wishlistStore";
 import userEvent from "@testing-library/user-event";
 
 vi.mock("@/features/products/api/productsApi", async (importOriginal) => {
@@ -63,6 +67,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   useCartStore.getState().clearCart();
+  useWishlistStore.setState({ items: [] });
   vi.resetAllMocks();
   vi.restoreAllMocks();
 });
@@ -113,7 +118,7 @@ it("registers cart and wishlist routes and navigation", () => {
     </MemoryRouter>,
   );
   expect(screen.getByRole("link", { name: "Cart (0)" })).toBeTruthy();
-  expect(screen.getByRole("link", { name: "Wishlist" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Wishlist (0)" })).toBeTruthy();
   expect(screen.getByRole("link", { name: "Profile" })).toBeTruthy();
   act(() => {
     useCartStore.getState().addItem(product);
@@ -157,7 +162,7 @@ it("shows details, related products and supports keyboard gallery controls", asy
       .getAttribute("aria-pressed"),
   ).toBe("true");
   expect(screen.getByRole("button", { name: "Add to cart" })).toBeTruthy();
-  expect(screen.getByRole("button", { name: "Save to wishlist" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Add to wishlist" })).toBeTruthy();
 });
 
 it("updates quantity within stock limits and toggles the wishlist UI", async () => {
@@ -178,12 +183,82 @@ it("updates quantity within stock limits and toggles the wishlist UI", async () 
   expect(
     screen.getByLabelText("Quantity", { selector: "output" }).textContent,
   ).toBe("2");
-  const wishlist = screen.getByRole("button", { name: "Save to wishlist" });
+  const wishlist = screen.getByRole("button", { name: "Add to wishlist" });
+  expect(wishlist.querySelector("svg")?.getAttribute("fill")).toBe("none");
   await user.click(wishlist);
   expect(wishlist.getAttribute("aria-pressed")).toBe("true");
-  expect(wishlist.textContent).toContain("Saved to wishlist");
+  expect(wishlist.textContent).toContain("Remove from wishlist");
+  expect(wishlist.querySelector("svg")?.getAttribute("fill")).toBe("darkred");
+  expect(useWishlistStore.getState().items).toEqual([product.id]);
   await user.click(wishlist);
   expect(wishlist.getAttribute("aria-pressed")).toBe("false");
+  expect(wishlist.querySelector("svg")?.getAttribute("fill")).toBe("none");
+  expect(useWishlistStore.getState().items).toEqual([]);
+});
+
+it("reflects wishlist changes made elsewhere for the same product ID", async () => {
+  useWishlistStore.getState().toggleItem({ ...product });
+  renderPage();
+  const button = await screen.findByRole("button", {
+    name: "Remove from wishlist",
+  });
+  expect(button.getAttribute("aria-pressed")).toBe("true");
+
+  act(() => useWishlistStore.getState().toggleItem({ ...product }));
+  expect(button.textContent).toContain("Add to wishlist");
+  expect(button.getAttribute("aria-pressed")).toBe("false");
+});
+
+it("keeps the home card, product page and wishlist in sync", async () => {
+  vi.mocked(getFeaturedProducts).mockResolvedValue({
+    products: [{ ...product }],
+    total: 1,
+    skip: 0,
+    limit: 6,
+  });
+  const user = userEvent.setup();
+  render(
+    <QueryClientProvider
+      client={
+        new QueryClient({ defaultOptions: { queries: { retry: false } } })
+      }
+    >
+      <MemoryRouter initialEntries={["/products/1"]}>
+        <NewProducts />
+        <WishlistPage />
+        <Routes>
+          <Route path="/products/:productId" element={<ProductPage />} />
+        </Routes>
+      </MemoryRouter>
+    </QueryClientProvider>,
+  );
+  const add = await screen.findByRole("button", {
+    name: "Add Test product to favorites",
+  });
+  await screen.findByRole("button", { name: "Add to wishlist" });
+  await user.click(add);
+  expect(
+    screen
+      .getByRole("button", { name: "Remove from wishlist" })
+      .getAttribute("aria-pressed"),
+  ).toBe("true");
+  const wishlist = screen.getByText("Your wishlist").parentElement!;
+  expect(
+    await within(wishlist).findByRole("article", { name: "Test product" }),
+  ).toBeTruthy();
+
+  await user.click(
+    screen.getByRole("button", { name: "Remove from wishlist" }),
+  );
+  expect(
+    screen
+      .getByRole("button", { name: "Add Test product to favorites" })
+      .querySelector("svg")
+      ?.getAttribute("fill"),
+  ).toBe("none");
+  expect(
+    screen.getByText("Your wishlist").parentElement?.textContent,
+  ).not.toContain("Test product");
 });
 
 it("adds the selected quantity to new and existing cart items", async () => {
@@ -195,11 +270,15 @@ it("adds the selected quantity to new and existing cart items", async () => {
   await user.click(increase);
   await user.click(increase);
   await user.click(screen.getByRole("button", { name: "Add to cart" }));
-  expect(useCartStore.getState().items).toEqual([{ product, quantity: 3 }]);
+  expect(useCartStore.getState().items).toEqual([
+    { productId: product.id, quantity: 3 },
+  ]);
 
   await user.click(screen.getByRole("button", { name: "Decrease quantity" }));
   await user.click(screen.getByRole("button", { name: "Add to cart" }));
-  expect(useCartStore.getState().items).toEqual([{ product, quantity: 5 }]);
+  expect(useCartStore.getState().items).toEqual([
+    { productId: product.id, quantity: 5 },
+  ]);
 });
 
 it("switches between product information tabs with mouse and keyboard", async () => {

@@ -3,11 +3,13 @@ import Container from "@/shared/components/Container/Container";
 import { NavLink } from "react-router";
 import styles from "@/shared/components/Header/Header.module.css";
 import { useCartStore } from "@/features/cart/store/cartStore";
+import { useWishlistStore } from "@/features/wishlist/store/wishlistStore";
 
 export default function Header() {
   const itemCount = useCartStore((state) =>
     state.items.reduce((total, item) => total + item.quantity, 0),
   );
+  const wishlistItemsCount = useWishlistStore((state) => state.items.length);
 
   return (
     <header className={styles.header}>
@@ -39,7 +41,7 @@ export default function Header() {
 
           <nav className={styles.userNav} aria-label="Account and shopping">
             <NavLink className={styles.utilityLink} to="/wishlist">
-              Wishlist
+              Wishlist ({wishlistItemsCount})
             </NavLink>
             <NavLink className={styles.utilityLink} to="/cart">
               Cart ({itemCount})
