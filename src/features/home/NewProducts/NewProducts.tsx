@@ -7,10 +7,13 @@ import { showFlashNotification } from "@/shared/components/FlashNotication/flash
 import styles from "./NewProducts.module.css";
 import { useCartStore } from "@/features/cart/store/cartStore";
 import { useFeaturedProducts } from "@/features/products/hooks/useProducts";
+import { useWishlistStore } from "@/features/wishlist/store/wishlistStore";
 
 export default function NewProducts() {
   const { data: products, isPending, isError, refetch } = useFeaturedProducts();
   const addItem = useCartStore((state) => state.addItem);
+  const wishlistItems = useWishlistStore((state) => state.items);
+  const toggleItemWishlist = useWishlistStore((state) => state.toggleItem);
 
   return (
     <section className={styles.section} aria-labelledby="new-products-heading">
@@ -42,6 +45,7 @@ export default function NewProducts() {
               <li key={product.id}>
                 <Card
                   product={product}
+                  isFavorite={wishlistItems.includes(product.id)}
                   onAddToCart={() => {
                     addItem(product);
                     showFlashNotification({
@@ -49,7 +53,7 @@ export default function NewProducts() {
                       variant: "success",
                     });
                   }}
-                  onToggleFavorite={() => {}}
+                  onToggleFavorite={toggleItemWishlist}
                 />
               </li>
             ))}

@@ -1,6 +1,7 @@
 import AddToCartButton from "@/shared/components/AddToCartButton/AddToCartButton";
+import FavoriteIcon from "@/shared/components/FavoriteIcon/FavoriteIcon";
 import { Link } from "react-router";
-import type { Product } from "@/features/products/types/ProductTypes";
+import type { Product } from "@/shared/types/types";
 import { currencyFormatter } from "@/shared/utils/utils";
 import styles from "./Card.module.css";
 
@@ -58,21 +59,10 @@ export default function Card({
             disabled={disabled}
             onClick={() => onToggleFavorite(product)}
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill={isFavorite ? "currentColor" : "none"}
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
-            </svg>
+            <FavoriteIcon isFavorite={isFavorite} />
           </button>
         )}
       </div>
-
       <div className={styles.details}>
         <h2 className={styles.title}>
           <Link className={styles.productLink} to={`/products/${product.id}`}>
@@ -109,6 +99,7 @@ export default function Card({
             )}
           </div>
         )}
+
         {onAddToCart && (
           <AddToCartButton
             productTitle={title}

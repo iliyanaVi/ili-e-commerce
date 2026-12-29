@@ -1,9 +1,10 @@
 import type {
   Category,
-  Product,
   ProductPayload,
   ProductsResponse,
 } from "@/features/products/types/ProductTypes";
+
+import type { Product } from "@/shared/types/types";
 
 export class ProductNotFoundError extends Error {
   constructor() {

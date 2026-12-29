@@ -1,20 +1,43 @@
 import CartCard from "@/features/cart/components/CartCard/CartCard";
 import CartIcon from "@/features/cart/components/CartIcon/CartIcon";
+import {
+  getProduct,
+  ProductNotFoundError,
+} from "@/features/products/api/productsApi";
 import Container from "@/shared/components/Container/Container";
+import EmptyStateIllustration from "@/shared/components/EmptyStateIllustration/EmptyStateIllustration";
 import { Link } from "react-router";
 import { currencyFormatter } from "@/shared/utils/utils";
 import promoImage from "@/features/home/PromoBanner/assets/promo-banner.jpg";
 import styles from "./CartPage.module.css";
 import { useCartStore } from "@/features/cart/store/cartStore";
+import { useQueries } from "@tanstack/react-query";
 
 export default function CartPage() {
   const items = useCartStore((state) => state.items);
   const clearCart = useCartStore((state) => state.clearCart);
+  const removeItem = useCartStore((state) => state.removeItem);
+  const products = useQueries({
+    queries: items.map((item) => ({
+      queryKey: ["product", item.productId],
+      queryFn: ({ signal }: { signal: AbortSignal }) =>
+        getProduct(item.productId, signal),
+      refetchOnMount: "always" as const,
+      retry: (count: number, error: Error) =>
+        !(error instanceof ProductNotFoundError) && count < 2,
+    })),
+  });
   const itemCount = items.reduce((count, item) => count + item.quantity, 0);
-  const subtotal = items.reduce(
-    (total, item) => total + item.product.price * item.quantity,
-    0,
-  );
+  const loading = products.some((query) => query.isFetching || query.isPending);
+  const incomplete = products.some((query) => query.isError || !query.data);
+  const subtotal =
+    loading || incomplete
+      ? null
+      : items.reduce(
+          (total, item, index) =>
+            total + products[index]!.data!.price * item.quantity,
+          0,
+        );
 
   return (
     <div className={styles.cartPage}>
@@ -39,6 +62,7 @@ export default function CartPage() {
             className={styles.emptyCart}
             aria-labelledby="empty-cart-title"
           >
+            <EmptyStateIllustration variant="cart" />
             <h2 id="empty-cart-title">Your shopping bag is empty</h2>
             <p>Discover something you love and add it to your bag.</p>
             <Link to="/shop" className={styles.emptyCartLink}>
@@ -69,9 +93,51 @@ export default function CartPage() {
               </button>
             </div>
             <ul className={styles.itemList}>
-              {items.map((item) => (
-                <CartCard key={item.product.id} item={item} />
-              ))}
+              {items.map((item, index) => {
+                const query = products[index]!;
+                if (query.isFetching || query.isPending) {
+                  return (
+                    <li className={styles.itemStatus} key={item.productId}>
+                      <output>Loading product {item.productId}…</output>
+                      <button
+                        type="button"
+                        onClick={() => removeItem(item.productId)}
+                      >
+                        Remove product {item.productId} from cart
+                      </button>
+                    </li>
+                  );
+                }
+                if (query.isError || !query.data) {
+                  return (
+                    <li className={styles.itemStatus} key={item.productId}>
+                      <p role="alert">
+                        {query.error instanceof ProductNotFoundError
+                          ? `Product ${item.productId} is no longer available.`
+                          : `Couldn’t load product ${item.productId}.`}
+                      </p>
+                      {!(query.error instanceof ProductNotFoundError) && (
+                        <button type="button" onClick={() => query.refetch()}>
+                          Try again
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => removeItem(item.productId)}
+                      >
+                        Remove product {item.productId} from cart
+                      </button>
+                    </li>
+                  );
+                }
+                return (
+                  <CartCard
+                    key={item.productId}
+                    item={item}
+                    product={query.data}
+                  />
+                );
+              })}
             </ul>
           </section>
 
@@ -82,7 +148,13 @@ export default function CartPage() {
                 <dt>
                   Subtotal ({itemCount} {itemCount === 1 ? "item" : "items"})
                 </dt>
-                <dd>{currencyFormatter.format(subtotal)}</dd>
+                <dd>
+                  {subtotal === null
+                    ? loading
+                      ? "Loading prices…"
+                      : "Unavailable until all products load"
+                    : currencyFormatter.format(subtotal)}
+                </dd>
               </div>
               <div>
                 <dt>Shipping</dt>

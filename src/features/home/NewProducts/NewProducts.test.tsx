@@ -5,8 +5,9 @@ import { cleanup, render, screen, waitFor } from "@testing-library/react";
 
 import { MemoryRouter } from "react-router";
 import NewProducts from "./NewProducts";
-import userEvent from "@testing-library/user-event";
 import { getFeaturedProducts } from "@/features/products/api/productsApi";
+import { useWishlistStore } from "@/features/wishlist/store/wishlistStore";
+import userEvent from "@testing-library/user-event";
 
 vi.mock("@/features/products/api/productsApi", () => ({
   getFeaturedProducts: vi.fn(),
@@ -53,9 +54,37 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  useWishlistStore.setState({ items: [] });
 });
 
 describe("NewProducts", () => {
+  it("reflects and toggles wishlist items by product ID", async () => {
+    mockedGetFeaturedProducts.mockResolvedValue({
+      products,
+      total: 2,
+      skip: 0,
+      limit: 6,
+    });
+    useWishlistStore.getState().toggleItem({ ...products[0]! });
+    const user = userEvent.setup();
+
+    renderNewProducts();
+
+    const remove = await screen.findByRole("button", {
+      name: "Remove Merino Crewneck Sweater from favorites",
+    });
+
+    expect(remove.querySelector("svg")?.getAttribute("fill")).toBe("darkred");
+    await user.click(remove);
+    expect(useWishlistStore.getState().items).toEqual([]);
+    const add = screen.getByRole("button", {
+      name: "Add Merino Crewneck Sweater to favorites",
+    });
+    expect(add.querySelector("svg")?.getAttribute("fill")).toBe("none");
+    await user.click(add);
+    expect(useWishlistStore.getState().items).toEqual([1]);
+  });
+
   it("renders the section heading and link to the shop", () => {
     mockedGetFeaturedProducts.mockReturnValue(new Promise(() => {}));
     renderNewProducts();
@@ -85,6 +114,7 @@ describe("NewProducts", () => {
       skip: 0,
       limit: 6,
     });
+
     renderNewProducts();
 
     const cards = await screen.findAllByRole("article");

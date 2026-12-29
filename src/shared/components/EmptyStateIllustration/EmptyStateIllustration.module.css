@@ -1,0 +1,5 @@
+.illustration {
+  width: min(100%, 14.375rem);
+  height: auto;
+  flex: none;
+}

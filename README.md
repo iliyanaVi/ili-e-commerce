@@ -2,6 +2,8 @@
 
 An e-commerce project for discovering products and managing an online shopping experience.
 
+**Live site:** [iliyanavi.github.io/ili-e-commerce](https://iliyanavi.github.io/ili-e-commerce/)
+
 ## Features
 
 - Browse products and categories supplied by [DummyJSON](https://dummyjson.com/).
@@ -9,8 +11,17 @@ An e-commerce project for discovering products and managing an online shopping e
 - Filter products by category and maximum price, sort them, and switch between grid and list views.
 - View featured categories and new products on the home page.
 - View product details at `/products/:productId`, including an image gallery, availability, and related products.
+- Save products to a locally stored wishlist; the wishlist loads current product details from the API.
 
-This project is a work in progress. The cart, wishlist, and profile pages are placeholders, and cart/favorite actions are not yet connected.
+This project is a work in progress. The profile page is a placeholder.
+
+The wishlist stores product IDs in local storage and requires an internet connection
+to display their current details. Unavailable products can be removed, and failed
+requests can be retried. Existing saved product snapshots are migrated to IDs.
+The cart likewise stores product IDs and quantities, fetching current details
+and prices when opened. Its subtotal is unavailable until every item is loaded;
+missing items can be removed and failed requests retried. Existing saved cart
+snapshots are migrated while preserving quantities.
 
 ## Tech stack
 

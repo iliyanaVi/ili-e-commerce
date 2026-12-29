@@ -1,19 +1,20 @@
 import CartIcon from "@/features/cart/components/CartIcon/CartIcon";
 import type { CartItem } from "@/features/cart/store/cartStore";
+import type { Product } from "@/shared/types/types";
 import { currencyFormatter } from "@/shared/utils/utils";
 import styles from "./CartCard.module.css";
 import { useCartStore } from "@/features/cart/store/cartStore";
 
 type CartCardProps = {
   item: CartItem;
+  product: Product;
 };
 
-export default function CartCard({ item }: Readonly<CartCardProps>) {
-  const addItem = useCartStore((state) => state.addItem);
+export default function CartCard({ item, product }: Readonly<CartCardProps>) {
   const removeItem = useCartStore((state) => state.removeItem);
   const setQuantity = useCartStore((state) => state.setQuantity);
 
-  const { product, quantity } = item;
+  const { quantity } = item;
 
   return (
     <li className={styles.item}>
@@ -46,9 +47,10 @@ export default function CartCard({ item }: Readonly<CartCardProps>) {
               {quantity}
             </output>
             <button
-              onClick={() => addItem(product)}
+              onClick={() => setQuantity(product.id, quantity + 1)}
               type="button"
               aria-label="Increase quantity"
+              disabled={quantity >= Number.MAX_SAFE_INTEGER}
             >
               +
             </button>
